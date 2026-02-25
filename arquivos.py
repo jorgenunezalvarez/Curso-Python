@@ -26,7 +26,7 @@ else:
     print('DEU CERTO !!!')
     manipulador.close()
 
-#--- GRAVA EM  ARQUIVO-------------------------------------------
+#--- ACRESENTA NO  ARQUIVO-------------------------------------------
 texto = 'Autor by JORGE NUNEZ'
 try:
     manipulador = open('arquivo.txt','a', encoding='utf-8')
@@ -35,5 +35,25 @@ except IOError:
     print('Nao e possivel abrir o arquivo')
 else:
     manipulador.close()
+
+#--READLINES
+frutas = ['ABACAXI\n','UVA\n','MELAO\n','MANZANA\n']
+try:
+    manipulador = open('frutas.dat','a', encoding='utf-8')
+    manipulador.writelines(frutas)
+except IOError:
+    print('Nao e possivel abrir o arquivo')
+else:
+    manipulador.close()
+
+try:
+    manipulador = open('frutas.dat','a', encoding='utf-8')
+    print(manipulador.read())
+except IOError:
+    print('Nao e possivel abrir o arquivo')
+else:
+    manipulador.close()
+
+
   
 
